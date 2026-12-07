@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Feliz aniversario</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg1:#1a0b1f;--bg2:#3b0f2e;--gold:#f3d9a4;--rose:#ff7aa8;--text:#fbeaf0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,var(--bg2),var(--bg1) 70%);color:var(--text);font-family:'Cormorant Garamond',Georgia,serif;display:flex;align-items:center;justify-content:center;overflow-x:hidden;background-color:var(--bg1)}
+.card{position:relative;z-index:2;text-align:center;padding:48px 28px;max-width:520px;width:100%}
+h1{font-family:'Great Vibes','Brush Script MT',cursive;font-weight:400;font-size:clamp(3rem,15vw,5rem);margin:0 0 6px;color:var(--gold);text-shadow:0 0 24px rgba(255,122,168,.5);opacity:0;animation:in 1.6s .2s forwards}
+.heart{font-size:2rem;color:var(--rose);display:inline-block;animation:beat 1.4s infinite;margin:6px 0 22px}
+.line{display:block;font-size:clamp(1.3rem,5.4vw,1.7rem);line-height:1.6;font-style:italic;opacity:0;transform:translateY(10px);animation:in 1.4s forwards}
+.line:nth-child(1){animation-delay:1.2s}.line:nth-child(2){animation-delay:2.4s}.line:nth-child(3){animation-delay:3.6s}.line:nth-child(4){animation-delay:4.8s;color:var(--gold);font-size:clamp(1.6rem,6.5vw,2.1rem);margin-top:14px}
+.divider{width:90px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:26px auto}
+.foot{opacity:0;animation:in 1.4s 6.2s forwards;font-size:1.1rem;color:var(--gold);letter-spacing:.08em}
+@keyframes in{to{opacity:1;transform:none}}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+.petal{position:fixed;top:-40px;z-index:1;pointer-events:none;animation:fall linear infinite;opacity:.8}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>Feliz aniversario</h1>
+<div class="heart">&#10084;</div>
+<p style="margin:0">
+<span class="line">“Algún día te explicaré</span>
+<span class="line">a besos porque me tiembla</span>
+<span class="line">el alma cuando tú</span>
+<span class="line">me miras.”</span>
+</p>
+<div class="divider"></div>
+<div class="foot">&#10022; Hoy y siempre &#10022;</div>
+</main>
+<script>
+(function(){
+var s=['❤','✿','❀','♥'],c=['#ff7aa8','#f3d9a4','#ff9ec0','#ffd1e0'];
+for(var i=0;i<22;i++){
+var p=document.createElement('div');
+p.className='petal';
+p.textContent=s[i%s.length];
+p.style.left=(Math.random()*100)+'vw';
+p.style.fontSize=(12+Math.random()*16)+'px';
+p.style.color=c[i%c.length];
+p.style.animationDuration=(9+Math.random()*10)+'s';
+p.style.animationDelay=(-Math.random()*15)+'s';
+document.body.appendChild(p);
+}
+})();
+</script>
+</body>
+</html>
